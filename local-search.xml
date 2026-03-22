@@ -4,6 +4,19 @@
   
   
   <entry>
+    <title>将键盘的Menu键改造为&quot;ChatGPT键&quot;</title>
+    <link href="/2026/03/21/Remap-Menu-Key/"/>
+    <url>/2026/03/21/Remap-Menu-Key/</url>
+    
+    <content type="html"><![CDATA[<h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>现在的工作流已经越来越频繁的使用AI了，而且很多笔记本都开始宣传Copilot键，笔者想着这个键应该挺有用的，恰好自己的键盘确实有一个这样的位置，但是它是传统的Menu键，因此萌生了将它改成“ChatGPT键”的想法。在改映射期间也遇到一些坑，所以在此记录一下修改的过程。</p><h1 id="将按键映射到ChatGPT"><a href="#将按键映射到ChatGPT" class="headerlink" title="将按键映射到ChatGPT"></a>将按键映射到ChatGPT</h1><p>首先需要下载PowerToys，建议直接在Microsoft Store下载。这个工具能够实现按键的映射。</p><h2 id="映射到store版Copilot"><a href="#映射到store版Copilot" class="headerlink" title="映射到store版Copilot"></a>映射到store版Copilot</h2><p>为什么标题写的是改成“ChatGPT键”，而这里是映射到Copilot？因为改成Copilot简单，这里先从最简单的说起。如果你的电脑上有安装Microsoft Copilot，那么只需要做一步改动，就能实现Copilot的一键启动。</p><p>打开PowerToys，在左侧边栏选择“输入和输出-&gt;键盘管理器”，在键盘管理器窗口启用它并选择“重新映射键”，然后添加重新映射，将<code>Apps/Menu</code>键映射到<code>Ctrl+Shift+F23</code>即可（实际上笔记本的Copilot键就是这个组合键），实测Windows10 22H2是能够响应这个组合键的。</p><img src="/2026/03/21/Remap-Menu-Key/Remap-to-Copilot.png" class=""><h2 id="映射到网页端其他LLM"><a href="#映射到网页端其他LLM" class="headerlink" title="映射到网页端其他LLM"></a>映射到网页端其他LLM</h2><p>如果你觉得Copilot不好用，想用其他的在线LLM服务，那么可以将<code>Ctrl+Shift+F23</code>进一步映射到对应服务的网页版，下面以Grok为例：</p><ol><li>首先还是将<code>Apps/Menu</code>键映射到<code>Ctrl+Shift+F23</code>；</li><li>然后选择“重新映射快捷键”，并添加快捷方式重新映射；</li><li>最后在左侧快捷键选择<code>Ctrl+Shift+F23</code>，右侧选择“打开URI”选项，路径&#x2F;URI则填上你使用的LLM服务的地址。</li></ol><img src="/2026/03/21/Remap-Menu-Key/Remap-to-Grok.png" class=""><p>为什么不直接将<code>Apps/Menu</code>键映射到URI？因为PowerToys不提供这个选项。</p><h2 id="映射到store版ChatGPT"><a href="#映射到store版ChatGPT" class="headerlink" title="映射到store版ChatGPT"></a>映射到store版ChatGPT</h2><p>终于进入正题，如果你的电脑上使用的是store版ChatGPT，并且想将这个键映射到app而非网页上，那么很可能就会遇到以下的一些坑：</p><ul><li>尝试将快捷键映射到”运行程序”操作上：store版应用程序因为权限问题无法直接定位到app的exe</li><li>尝试<code>shell:AppsFolder</code>路径下找：在PowerToys下，<code>shell:AppsFolder</code>显示的内容是空的，即使强行手动填写路径，也会告诉你找不到</li><li>尝试在<code>shell:AppsFolder</code>复制一个快捷方式到桌面，然后映射到这个快捷方式：在尝试启动时会报错</li><li>尝试将ChatGPT拖到快速启动栏第一位，然后直接映射到按键<code>Win+1</code>：这个确实是折中的方案，但都放到快速启动了，一键启动也好像不太需要了，或者说这个方案不够优雅</li></ul><p>在纠结了很久之后，笔者最终在<a href="https://learn.microsoft.com/zh-cn/windows/apps/develop/launch/launch-default-app">启动与 URI 关联的默认 Windows 应用程序</a>找到了解决方案。简单来说，如果应用程序注册了自定义URI方案，那么我们只需要通过“打开URI”，就可以实现打开接管该URI的应用程序。</p><p>可以在设置里找到，store版ChatGPT关联到的协议是<code>URL:chatgpt</code>。</p><img src="/2026/03/21/Remap-Menu-Key/Protocols.png" class=""><p>所以在动作选择“打开URI”，在URI中输入<code>chatgpt:</code>或者<code>chatgpt://</code>即可将按键重映射到store版的ChatGPT App中。</p><img src="/2026/03/21/Remap-Menu-Key/Remap-to-ChatGPT.png" class=""><h1 id="后记"><a href="#后记" class="headerlink" title="后记"></a>后记</h1><p>store版ChatGPT冷启动时间太长了，一键打开的优势就没了。还不如让ChatGPT常驻后台，用内置快捷键<code>Alt+Space</code>打开ChatGPT算了。Menu键还是让它打开copilot好了..</p>]]></content>
+    
+    
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>Off to a great start</title>
     <link href="/2026/03/20/Off-to-a-great-start/"/>
     <url>/2026/03/20/Off-to-a-great-start/</url>
